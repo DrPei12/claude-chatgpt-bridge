@@ -1,0 +1,10 @@
+node_modules/
+config.json
+token-cache.json
+credentials.json
+bridge.log
+bridge.pid
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

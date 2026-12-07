@@ -1,0 +1,51 @@
+{
+  "name": "claude-chatgpt-bridge",
+  "version": "1.0.0",
+  "description": "Zero-dependency local Anthropic Messages <-> OpenAI/ChatGPT Responses bridge keeping Claude Code & Claude Desktop native compaction, prompt caching, thinking, and context telemetry intact.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "bin": {
+    "claude-chatgpt-bridge": "./bin/cli.mjs",
+    "ccbg": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "config.example.json",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/cli.mjs start",
+    "stop": "node ./bin/cli.mjs stop",
+    "restart": "node ./bin/cli.mjs restart",
+    "setup": "node ./bin/cli.mjs setup",
+    "status": "node ./bin/cli.mjs status",
+    "doctor": "node ./bin/cli.mjs doctor",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-desktop",
+    "chatgpt",
+    "openai",
+    "codex",
+    "anthropic",
+    "responses-api",
+    "cc-switch",
+    "bridge",
+    "proxy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DrPei12/claude-chatgpt-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DrPei12/claude-chatgpt-bridge/issues"
+  },
+  "homepage": "https://github.com/DrPei12/claude-chatgpt-bridge#readme"
+}
