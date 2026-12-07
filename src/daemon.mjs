@@ -104,18 +104,27 @@ export async function startDaemon(opts = {}) {
   }
   nodeArgs.push(entry, "--home", paths.homeDir);
 
+  fs.mkdirSync(paths.homeDir, { recursive: true });
+  const logFd = fs.openSync(paths.logPath, "a");
   const child = spawn(process.execPath, nodeArgs, {
     cwd: paths.homeDir,
     env,
     detached: true,
     windowsHide: true,
-    stdio: "ignore",
+    stdio: ["ignore", "ignore", logFd],
   });
+  fs.closeSync(logFd);
   child.unref();
 
   const health = await waitForHealth(cfg, opts.timeoutMs || 10000);
   if (!health) {
-    throw new Error(`Bridge daemon failed to pass /health on http://${cfg.host}:${cfg.port} within timeout. Check ${paths.logPath}`);
+    let tail = "";
+    try {
+      tail = fs.readFileSync(paths.logPath, "utf8").trim().split(/\r?\n/).slice(-5).join(" | ");
+    } catch {}
+    throw new Error(
+      `Bridge daemon failed to pass /health on http://${cfg.host}:${cfg.port} within timeout. Check ${paths.logPath}${tail ? ` (tail: ${tail})` : ""}`,
+    );
   }
   return { alreadyRunning: false, pid: child.pid, health, paths };
 }

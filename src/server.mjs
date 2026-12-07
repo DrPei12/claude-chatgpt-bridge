@@ -857,7 +857,10 @@ export function createBridgeServer(opts = {}) {
   };
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain =
+  Boolean(process.argv[1]) &&
+  fs.existsSync(process.argv[1]) &&
+  fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   const homeIdx = process.argv.indexOf("--home");
   const homeDir = homeIdx !== -1 ? process.argv[homeIdx + 1] : undefined;
